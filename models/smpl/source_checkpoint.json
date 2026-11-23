@@ -1,7 +1,9 @@
 {
-  "source": "/home/jwylie/Dev/ProtoMotions/results/smpl_hierarchical_v4_filtered_contacts/last.ckpt",
-  "checkpoint_sha256": "1005d63d752ab9c98163b3e38b792f6403ccfb1e275692f04f63417c69b73253",
-  "epoch": 17110,
-  "step_count": 2242641920,
-  "source_mtime_ns": 1794242563069977975
+  "source": "/home/jwylie/Dev/ProtoMotions/results/overnight_20261122_retention/last.ckpt",
+  "checkpoint_sha256": "2ed9ee7843c7f1a8c933f747c5790e80def8ecaa374aa6dea581e3f779d7773f",
+  "epoch": 16671,
+  "step_count": 2184593408,
+  "source_mtime_ns": 1795441655087405834,
+  "installed_at_utc": "20261123T221012Z",
+  "previous_model_backup": "/home/jwylie/Dev/OVMiniBrain/models/backups/smpl_before_epoch16671_20261123T221012Z"
 }

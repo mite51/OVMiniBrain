@@ -1,0 +1,9 @@
+{
+  "cases": 52,
+  "max_absolute_error": {
+    "actions": 4.3585896492004395e-07,
+    "joint_pos_targets": 1.3634562492370605e-06,
+    "stiffness_targets": 0.0,
+    "damping_targets": 0.0
+  }
+}

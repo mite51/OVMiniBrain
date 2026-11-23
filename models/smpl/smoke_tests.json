@@ -1,0 +1,14 @@
+[
+  {
+    "test": "idle",
+    "exit_code": 0
+  },
+  {
+    "test": "left_jab",
+    "exit_code": 0
+  },
+  {
+    "test": "paired",
+    "exit_code": 0
+  }
+]
