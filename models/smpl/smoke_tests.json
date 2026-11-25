@@ -1,14 +1,23 @@
 [
   {
     "test": "idle",
-    "exit_code": 0
+    "extra_args": [],
+    "exit_code": 0,
+    "output": "[OVMiniBrain] Model: /home/jwylie/Dev/OVMiniBrain/models/smpl/unified_pipeline.onnx\n[ovpp] Loading config: /home/jwylie/Dev/OVMiniBrain/models/smpl/unified_pipeline.yaml\n[ovpp] 24 bodies, 69 dofs, control_dt=0.0333333 physics_dt=0.00833333 substeps=4 future=4 [hierarchical mini-brain] num_characters=1\n[ovpp] Loading MJCF: /home/jwylie/Dev/OVMiniBrain/assets/smpl_humanoid.xml\n[ovpp] Loading motion cache: /home/jwylie/Dev/OVMiniBrain/motion_cache/idle.pmc\n[ovpp] Building PhysX world + 1 character(s) (self_collision=on)\n[ovpp] Loading ONNX policy: /home/jwylie/Dev/OVMiniBrain/models/smpl/unified_pipeline.onnx\n[ovpp] Starting policy loop (motion length=1.43333s, 43 ticks).\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0298667 m  [t=1/1.43333]\n[ovpp] Motion finished at step 43.\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0315815 m  [t=0.566667/1.43333]\n[ovpp] Motion finished at step 43.\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0370881 m  [t=0.133333/1.43333]\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0311755 m  [t=1.13333/1.43333]\n[ovpp] Reached --max-steps=120, stopping.\n[ovpp] Done.\n"
+  },
+  {
+    "test": "spinning_kick",
+    "extra_args": [],
+    "exit_code": 0,
+    "output": "[OVMiniBrain] Model: /home/jwylie/Dev/OVMiniBrain/models/smpl/unified_pipeline.onnx\n[ovpp] Loading config: /home/jwylie/Dev/OVMiniBrain/models/smpl/unified_pipeline.yaml\n[ovpp] 24 bodies, 69 dofs, control_dt=0.0333333 physics_dt=0.00833333 substeps=4 future=4 [hierarchical mini-brain] num_characters=1\n[ovpp] Loading MJCF: /home/jwylie/Dev/OVMiniBrain/assets/smpl_humanoid.xml\n[ovpp] Loading motion cache: /home/jwylie/Dev/OVMiniBrain/motion_cache/spinning_kick.pmc\n[ovpp] Building PhysX world + 1 character(s) (self_collision=on)\n[ovpp] Loading ONNX policy: /home/jwylie/Dev/OVMiniBrain/models/smpl/unified_pipeline.onnx\n[ovpp] Starting policy loop (motion length=2.73333s, 82 ticks).\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0341954 m  [t=1/2.73333]\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0880354 m  [t=2/2.73333]\n[ovpp] Motion finished at step 82.\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0478286 m  [t=0.266667/2.73333]\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.047329 m  [t=1.26667/2.73333]\n[ovpp] Reached --max-steps=120, stopping.\n[ovpp] Done.\n"
   },
   {
     "test": "left_jab",
-    "exit_code": 0
-  },
-  {
-    "test": "paired",
-    "exit_code": 0
+    "extra_args": [
+      "--num-characters",
+      "2"
+    ],
+    "exit_code": 0,
+    "output": "[OVMiniBrain] Model: /home/jwylie/Dev/OVMiniBrain/models/smpl/unified_pipeline.onnx\n[ovpp] Loading config: /home/jwylie/Dev/OVMiniBrain/models/smpl/unified_pipeline.yaml\n[ovpp] 24 bodies, 69 dofs, control_dt=0.0333333 physics_dt=0.00833333 substeps=4 future=4 [hierarchical mini-brain] num_characters=2\n[ovpp] Loading MJCF: /home/jwylie/Dev/OVMiniBrain/assets/smpl_humanoid.xml\n[ovpp] Loading motion cache: /home/jwylie/Dev/OVMiniBrain/motion_cache/left_jab.pmc\n[ovpp] Building PhysX world + 2 character(s) (self_collision=on)\n[ovpp] Loading ONNX policy: /home/jwylie/Dev/OVMiniBrain/models/smpl/unified_pipeline.onnx\n[ovpp] Starting policy loop (motion length=1.9s, 57 ticks).\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0397223 m  [t=1/1.9]\n[ovpp] Motion finished at step 57.\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0421913 m  [t=0.1/1.9]\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0436062 m  [t=1.1/1.9]\n[ovpp] Motion finished at step 57.\n[ovpp] tracking err (char0, mean per-body L2, last 30): 0.0357349 m  [t=0.2/1.9]\n[ovpp] Reached --max-steps=120, stopping.\n[ovpp] Done.\n[warn] --num-characters 2 with a non-fight model: characters will not observe each other.\n"
   }
 ]
