@@ -25,15 +25,15 @@ timing:
     - 0.13333333333333333
     - 0.26666666666666666
     provenance:
-      config_path: /home/jwylie/Dev/ProtoMotions/results/overnight_20261123_v4_retention/resolved_configs.pt
-      config_sha256: f0dfdeb8f4ce20fbba2674f241b1c053e68bf139cff5da9a4e15f8c93f5b593b
+      config_path: /home/jwylie/Dev/ProtoMotions/results/overnight_20261128_v5_retention/resolved_configs.pt
+      config_sha256: 37e401155993a2b16fe84033696f5d5b143533e28ddab70096c139aef3b0890e
       fields:
       - simulator.sim.fps
       - simulator.sim.decimation
   target_simulator: null
   export_config:
-    config_path: /home/jwylie/Dev/ProtoMotions/results/overnight_20261123_v4_retention/resolved_configs_inference.pt
-    config_sha256: 10dad60f96fdd0c239070309620b0cf57f68b03cdd80a238c0b7309930439179
+    config_path: /home/jwylie/Dev/ProtoMotions/results/overnight_20261128_v5_retention/resolved_configs_inference.pt
+    config_sha256: 51ef05afec96707ab953c88bf47efe949e34129f6995024781822dbad0d5304a
     fields:
     - env.control_components.mimic.future_steps
 body_names: &id001
@@ -142,6 +142,55 @@ policy_inputs:
   shape:
   - 1
   - 23
+- name: collision_primitives_damage
+  key: collision_primitives.damage
+  shape:
+  - 1
+  - 16
+- name: collision_primitives_extent_z
+  key: collision_primitives.extent_z
+  shape:
+  - 1
+  - 16
+- name: collision_primitives_lin_vel
+  key: collision_primitives.lin_vel
+  shape:
+  - 1
+  - 16
+  - 3
+- name: collision_primitives_mass
+  key: collision_primitives.mass
+  shape:
+  - 1
+  - 16
+- name: collision_primitives_pos
+  key: collision_primitives.pos
+  shape:
+  - 1
+  - 16
+  - 3
+- name: collision_primitives_radius
+  key: collision_primitives.radius
+  shape:
+  - 1
+  - 16
+- name: collision_primitives_rot
+  key: collision_primitives.rot
+  shape:
+  - 1
+  - 16
+  - 4
+- name: collision_primitives_shape
+  key: collision_primitives.shape
+  shape:
+  - 1
+  - 16
+  - 2
+- name: collision_primitives_valid
+  key: collision_primitives.valid
+  shape:
+  - 1
+  - 16
 - name: current_dof_pos
   key: current.dof_pos
   shape:
@@ -614,9 +663,9 @@ robot:
   body_names: *id001
   joint_names: *id002
 metadata:
-  checkpoint: /home/jwylie/Dev/ProtoMotions/results/overnight_20261123_v4_retention/last.ckpt
-  epoch: 25257
-  step_count: 3310104576
+  checkpoint: /home/jwylie/Dev/ProtoMotions/results/overnight_20261128_v5_retention/last.ckpt
+  epoch: 17015
+  step_count: 2229809152
   minibrain_weights: embedded_in_actor_checkpoint
   minibrain_feature_dim: 46
   main_residual_radians: 1.8

@@ -69,6 +69,21 @@ public:
     // mass). Computed once at construction from the built PhysX links.
     const std::vector<float>& bodyMasses() const;
 
+    // Per-link local CoM offset (ipos) in kinematic body order.
+    const std::vector<std::array<float, 3>>& bodyComOffsets() const;
+
+    // Scale a specific link's mass and inertia by ``factor`` (e.g. for weighted-foot tests).
+    void scaleBodyMass(int body_index, float factor);
+
+    // Set a specific link's mass and inertia to ``mass / base_mass * base_inertia`` (for dynamic leaf payloads).
+    void setBodyMass(int body_index, float new_mass);
+    const std::vector<float>& baseBodyMasses() const;
+
+    // Apply an external world-space force and torque to a specific link for the next substep.
+    void addLinkForceAndTorque(int body_index,
+                               const std::array<float, 3>& force,
+                               const std::array<float, 3>& torque);
+
 private:
     struct Impl;
     Impl* p_;

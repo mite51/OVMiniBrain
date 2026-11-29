@@ -1,8 +1,6 @@
 {
-  "source": "/home/jwylie/Dev/ProtoMotions/results/overnight_20261123_v4_retention/last.ckpt",
-  "checkpoint_sha256": "4208793bec6f682fdf09287b205b00734652ab4a40e70c9026fa33e6f096364e",
-  "epoch": 25257,
-  "step_count": 3310104576,
-  "installed_at_utc": "20261125T062343Z",
-  "previous_model_backup": "/home/jwylie/Dev/OVMiniBrain/models/backups/smpl_before_epoch25257_20261125T062343Z"
+  "source": "/home/jwylie/Dev/ProtoMotions/results/overnight_20261128_v5_retention/last.ckpt",
+  "checkpoint_sha256": "4a36917bf1a6933a9a6fdbea7140575aa701478768baf52d3817d14024b2b5f3",
+  "epoch": 17015,
+  "step_count": 2229809152
 }

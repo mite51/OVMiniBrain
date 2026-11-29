@@ -59,6 +59,9 @@ struct SmplArticulation::Impl {
     std::vector<PxU32> bodyLowLevel;             // low-level link index per body
     std::vector<int> kinDofToCache;              // kinematic dof -> cache dof index
     std::vector<float> bodyMasses;               // kinematic body order
+    std::vector<float> baseBodyMasses;           // nominal MJCF mass per body
+    std::vector<PxVec3> baseBodyInertias;        // nominal MJCF inertia tensor per body
+    std::vector<std::array<float, 3>> bodyComOffsets; // kinematic body order (local CoM pos)
 
     // kinematic dof -> (axis enum, PhysX joint) for runtime gain updates.
     std::vector<PxArticulationJointReducedCoordinate*> dofJoint;
@@ -201,9 +204,16 @@ SmplArticulation::SmplArticulation(PhysxWorld& world, const MjcfModel& mjcf,
     // collision-primitive slots use per-body mass). The caller sizes the world's
     // contact-flag buffer once via PhysxWorld::ensureContactCapacity(N, numBodies).
     s.bodyMasses.assign(s.numBodies, 1.0f);
+    s.baseBodyMasses.assign(s.numBodies, 1.0f);
+    s.baseBodyInertias.assign(s.numBodies, PxVec3(1.0f));
+    s.bodyComOffsets.assign(s.numBodies, {0.0f, 0.0f, 0.0f});
     for (int b = 0; b < s.numBodies; ++b) {
         s.world->registerContactLink(s.bodyLinks[b], character_index, b);
         s.bodyMasses[b] = s.bodyLinks[b]->getMass();
+        s.baseBodyMasses[b] = s.bodyMasses[b];
+        s.baseBodyInertias[b] = s.bodyLinks[b]->getMassSpaceInertiaTensor();
+        PxVec3 com = s.bodyLinks[b]->getCMassLocalPose().p;
+        s.bodyComOffsets[b] = {com.x, com.y, com.z};
     }
 
     if (static_cast<int>(s.art->getDofs()) != s.numDofs) {
@@ -251,6 +261,37 @@ int SmplArticulation::numBodies() const { return p_->numBodies; }
 int SmplArticulation::numDofs() const { return p_->numDofs; }
 int SmplArticulation::characterIndex() const { return p_->characterIndex; }
 const std::vector<float>& SmplArticulation::bodyMasses() const { return p_->bodyMasses; }
+const std::vector<float>& SmplArticulation::baseBodyMasses() const { return p_->baseBodyMasses; }
+const std::vector<std::array<float, 3>>& SmplArticulation::bodyComOffsets() const { return p_->bodyComOffsets; }
+
+void SmplArticulation::scaleBodyMass(int body_index, float factor) {
+    Impl& s = *p_;
+    if (body_index < 0 || body_index >= s.numBodies || factor <= 0.0f) return;
+    PxArticulationLink* link = s.bodyLinks[body_index];
+    link->setMass(link->getMass() * factor);
+    link->setMassSpaceInertiaTensor(link->getMassSpaceInertiaTensor() * factor);
+    s.bodyMasses[body_index] = link->getMass();
+}
+
+void SmplArticulation::setBodyMass(int body_index, float new_mass) {
+    Impl& s = *p_;
+    if (body_index < 0 || body_index >= s.numBodies || new_mass <= 0.0f) return;
+    PxArticulationLink* link = s.bodyLinks[body_index];
+    float ratio = new_mass / std::max(s.baseBodyMasses[body_index], 1e-4f);
+    link->setMass(new_mass);
+    link->setMassSpaceInertiaTensor(s.baseBodyInertias[body_index] * ratio);
+    s.bodyMasses[body_index] = new_mass;
+}
+
+void SmplArticulation::addLinkForceAndTorque(int body_index,
+                                             const std::array<float, 3>& force,
+                                             const std::array<float, 3>& torque) {
+    Impl& s = *p_;
+    if (body_index < 0 || body_index >= s.numBodies) return;
+    PxArticulationLink* link = s.bodyLinks[body_index];
+    link->addForce(PxVec3(force[0], force[1], force[2]), PxForceMode::eFORCE, true);
+    link->addTorque(PxVec3(torque[0], torque[1], torque[2]), PxForceMode::eFORCE, true);
+}
 
 void SmplArticulation::setDriveGains(const std::vector<float>& stiffness,
                                      const std::vector<float>& damping) {

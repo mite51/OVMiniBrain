@@ -55,9 +55,9 @@ OnnxPolicy::OnnxPolicy(const std::string& onnx_path) : p_(new Impl()) {
         return std::find(p_->output_names.begin(), p_->output_names.end(), n) !=
                p_->output_names.end();
     };
-    if (!has(OUT_ACTIONS) || !has(OUT_JOINT_POS))
+    if (!has(OUT_JOINT_POS))
         throw std::runtime_error(
-            "ONNX model missing required outputs 'actions'/'joint_pos_targets'");
+            "ONNX model missing required output 'joint_pos_targets'");
 }
 
 OnnxPolicy::~OnnxPolicy() { delete p_; }
@@ -137,6 +137,23 @@ PolicyOutputs OnnxPolicy::run(const Feed& feed) {
         result.damping_targets = to_vec(outs[next++]);
     }
     return result;
+}
+
+std::vector<float> OnnxPolicy::runLocalMiniBrain(const std::vector<float>& joint_features,
+                                                 int num_chars, int num_joints, int feat_dim) {
+    Impl& s = *p_;
+    std::array<int64_t, 3> shape = {num_chars, num_joints, feat_dim};
+    Ort::Value in_val = Ort::Value::CreateTensor<float>(
+        s.mem, const_cast<float*>(joint_features.data()), joint_features.size(),
+        shape.data(), shape.size());
+    const char* in_names[] = {"joint_features"};
+    const char* out_names[] = {OUT_JOINT_POS};
+    auto outs = s.session.Run(Ort::RunOptions{nullptr}, in_names, &in_val, 1,
+                              out_names, 1);
+    auto info = outs[0].GetTensorTypeAndShapeInfo();
+    size_t n = info.GetElementCount();
+    const float* d = outs[0].GetTensorData<float>();
+    return std::vector<float>(d, d + n);
 }
 
 }  // namespace ovpp

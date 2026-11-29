@@ -43,6 +43,10 @@ public:
 
     PolicyOutputs run(const Feed& feed);
 
+    // Run standalone shared_minibrain.onnx (`joint_features: [N, 23, 46]` -> `joint_pos_targets: [N, 69]`).
+    std::vector<float> runLocalMiniBrain(const std::vector<float>& joint_features,
+                                         int num_chars, int num_joints, int feat_dim);
+
     const std::vector<std::string>& outputNames() const { return output_names_; }
 
 private:
