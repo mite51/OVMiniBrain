@@ -66,6 +66,7 @@ struct SmplArticulation::Impl {
     // kinematic dof -> (axis enum, PhysX joint) for runtime gain updates.
     std::vector<PxArticulationJointReducedCoordinate*> dofJoint;
     std::vector<PxArticulationAxis::Enum> dofAxis;
+    std::vector<float> nominalEffortLimits;
 
     ~Impl() {
         if (cache) { cache->release(); cache = nullptr; }
@@ -136,6 +137,7 @@ SmplArticulation::SmplArticulation(PhysxWorld& world, const MjcfModel& mjcf,
     s.characterIndex = character_index;
     s.dofJoint.assign(s.numDofs, nullptr);
     s.dofAxis.assign(s.numDofs, PxArticulationAxis::eTWIST);
+    s.nominalEffortLimits.assign(s.numDofs, kJointMaxForce);
 
     // Articulation.
     s.art = s.physics->createArticulationReducedCoordinate();
@@ -185,13 +187,20 @@ SmplArticulation::SmplArticulation(PhysxWorld& world, const MjcfModel& mjcf,
             };
             for (int a = 0; a < 3; ++a) {
                 int d = jointIdx * 3 + a;
+                float maxForce = (d < (int)cfg.pd_effort_limit.size())
+                                     ? cfg.pd_effort_limit[d]
+                                     : kJointMaxForce;
+                float maxVel = (d < (int)cfg.pd_velocity_limit.size())
+                                   ? cfg.pd_velocity_limit[d]
+                                   : kJointMaxVel;
+                s.nominalEffortLimits[d] = maxForce;
                 joint->setMotion(axes[a], PxArticulationMotion::eFREE);
                 joint->setDriveParams(
                     axes[a],
                     PxArticulationDrive(cfg.pd_stiffness[d], cfg.pd_damping[d],
-                                        kJointMaxForce, PxArticulationDriveType::eFORCE));
+                                        maxForce, PxArticulationDriveType::eFORCE));
                 joint->setArmature(axes[a], static_cast<float>(body.armature));
-                joint->setMaxJointVelocity(axes[a], kJointMaxVel);
+                joint->setMaxJointVelocity(axes[a], maxVel);
                 s.dofJoint[d] = joint;   // for runtime (stamina) gain updates
                 s.dofAxis[d] = axes[a];
             }
@@ -294,14 +303,18 @@ void SmplArticulation::addLinkForceAndTorque(int body_index,
 }
 
 void SmplArticulation::setDriveGains(const std::vector<float>& stiffness,
-                                     const std::vector<float>& damping) {
+                                     const std::vector<float>& damping,
+                                     const std::vector<float>* effort_limit) {
     Impl& s = *p_;
     for (int d = 0; d < s.numDofs; ++d) {
         PxArticulationJointReducedCoordinate* joint = s.dofJoint[d];
         if (!joint) continue;
+        float maxForce = (effort_limit && d < (int)effort_limit->size())
+                             ? (*effort_limit)[d]
+                             : s.nominalEffortLimits[d];
         joint->setDriveParams(
             s.dofAxis[d],
-            PxArticulationDrive(stiffness[d], damping[d], kJointMaxForce,
+            PxArticulationDrive(stiffness[d], damping[d], maxForce,
                                 PxArticulationDriveType::eFORCE));
     }
 }

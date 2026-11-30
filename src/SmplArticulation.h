@@ -49,7 +49,8 @@ public:
     // Set per-DOF PD drive gains (kinematic dof order). Used to apply stamina as
     // ``nominal * stamina`` on reset, matching Simulator.set_joint_gain_scale.
     void setDriveGains(const std::vector<float>& stiffness,
-                       const std::vector<float>& damping);
+                       const std::vector<float>& damping,
+                       const std::vector<float>* effort_limit = nullptr);
 
     // Teleport root pose; lin/ang vel optional (nullptr => zero).
     void setRootState(const std::array<float, 3>& pos,

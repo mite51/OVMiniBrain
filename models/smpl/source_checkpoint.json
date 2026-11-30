@@ -1,6 +1,6 @@
 {
-  "source": "/home/jwylie/Dev/ProtoMotions/results/overnight_20261128_v5_retention/last.ckpt",
-  "checkpoint_sha256": "4a36917bf1a6933a9a6fdbea7140575aa701478768baf52d3817d14024b2b5f3",
-  "epoch": 17015,
-  "step_count": 2229809152
+  "source": "/home/jwylie/Dev/ProtoMotions/results/overnight_20261129_v5_2000nm_pushes/last.ckpt",
+  "checkpoint_sha256": "6053494d7d667d3267d98f5fad7be6e18f23415ce580d5c7482f27117bb8bd11",
+  "epoch": 14250,
+  "step_count": 1867395072
 }

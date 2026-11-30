@@ -272,17 +272,23 @@ std::vector<int> contactBodyIds(const Config& cfg) {
 }
 
 void staminaGains(const Config& cfg, const std::vector<float>& stamina,
-                  std::vector<float>& k, std::vector<float>& d) {
+                  std::vector<float>& k, std::vector<float>& d,
+                  std::vector<float>* eff = nullptr) {
     const int D = cfg.num_dofs();
     const int S = (int)stamina.size();
     const int dpb = (S > 0) ? D / S : 1;
     k.resize(D);
     d.resize(D);
+    if (eff) eff->resize(D);
     for (int i = 0; i < D; ++i) {
         int bi = (S > 0) ? std::min(i / dpb, S - 1) : 0;
         float sc = stamina[bi];
         k[i] = cfg.pd_stiffness[i] * sc;
-        d[i] = cfg.pd_damping[i] * sc;
+        d[i] = cfg.pd_damping[i] * std::sqrt(sc);
+        if (eff) {
+            float base_eff = (i < (int)cfg.pd_effort_limit.size()) ? cfg.pd_effort_limit[i] : 500.0f;
+            (*eff)[i] = base_eff * sc;
+        }
     }
 }
 
@@ -476,10 +482,15 @@ void buildMiniBrainFeatures46(
         }
         f[21] = m_eff * 0.05f;
         f[22] = i_eff * 0.5f;
+        // 34-D v3 block: [29]=kp_norm, [30]=kd_norm, [31]=effort_norm, [32]=omega_max_norm, [33]=dist_min
+        // Normalize effort_norm against the nominal 500 Nm scale used during Mini-Brain pretraining.
+        f[26] = 1.0f;
+        f[27] = 1.0f;
+        f[28] = 1.0f;
         int d0 = j * 3;
         f[29] = cfg.pd_stiffness[d0] / 1000.0f;
         f[30] = cfg.pd_damping[d0] / 100.0f;
-        f[31] = (cfg.pd_effort_limit.size() > (size_t)d0 ? cfg.pd_effort_limit[d0] : 500.0f) / 500.0f;
+        f[31] = 1.0f;
         f[32] = 2.0f;
         f[33] = dist_min;
     }
@@ -719,9 +730,9 @@ int main(int argc, char** argv) try {
         if (S > 0) {
             for (int i = 0; i < S; ++i)
                 stamina[c][i] = args.articulation_test ? args.test_stamina : (args.randomize_stamina ? stamina_dist(rng) : 1.0f);
-            std::vector<float> ks, ds;
-            staminaGains(cfg, stamina[c], ks, ds);
-            chars[c]->setDriveGains(ks, ds);
+            std::vector<float> ks, ds, effs;
+            staminaGains(cfg, stamina[c], ks, ds, &effs);
+            chars[c]->setDriveGains(ks, ds, &effs);
         }
         obs.resetHistory(c);
         if (compare_obs) compare_obs->resetHistory(c);
