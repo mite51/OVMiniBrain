@@ -83,7 +83,9 @@ python tools/package.py --build-dir build-windows
 
 The Windows helper builds the included PhysX 5.6.1 CPU sources, builds the app,
 and runs the four headless C++ checks. Its first configuration downloads the
-Windows x64 ONNX Runtime 1.26.0 SDK. For offline builds, supply an unpacked SDK:
+Windows x64 ONNX Runtime 1.26.0 SDK from the `Microsoft.ML.OnnxRuntime` NuGet
+package (the ONNX Runtime GitHub release downloads are currently unavailable).
+For offline builds, supply an unpacked SDK with `include/` and `lib/` folders:
 `tools\build_windows.cmd --ort-root "C:\SDKs\onnxruntime-win-x64-1.26.0"`.
 You can also place that SDK under `deps/onnxruntime-win-x64/` before creating the
 source ZIP. Dependency sources for GLFW, GLM, GLAD, pugixml and yaml-cpp are

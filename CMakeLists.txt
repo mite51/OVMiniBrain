@@ -64,7 +64,7 @@ set(PHYSX_DLL_NAMES
 
 # ----------------------------------------------------------------------
 # ONNX Runtime 1.26.0 (C/C++ API). The conda env only ships the Python
-# DLL (no headers/import lib), so fetch the official win-x64 release for
+# DLL (no headers/import lib), so fetch the official win-x64 NuGet package for
 # headers + onnxruntime.lib + onnxruntime.dll. Override with -DORT_ROOT
 # if you already have an unpacked onnxruntime-win-x64 tree.
 # ----------------------------------------------------------------------
@@ -86,15 +86,30 @@ foreach(_dep glad glfw glm pugixml yaml-cpp)
     endif()
 endforeach()
 
-if(WIN32)
-    set(ORT_ARCHIVE "onnxruntime-win-x64-${ORT_VERSION}.zip")
-else()
-    set(ORT_ARCHIVE "onnxruntime-linux-x64-${ORT_VERSION}.tgz")
-endif()
-
-if(ORT_ROOT STREQUAL "")
+if(ORT_ROOT STREQUAL "" AND WIN32)
+    # The microsoft/onnxruntime GitHub releases have been unavailable since
+    # Nov 2026, so use the Microsoft.ML.OnnxRuntime NuGet package. It carries
+    # the same signed win-x64 binaries; a .nupkg is a zip, hence DOWNLOAD_NAME.
+    set(_ort_hash "")
+    if(ORT_VERSION STREQUAL "1.26.0")
+        set(_ort_hash URL_HASH SHA256=50cc3772668f04b8373ad65a36793f94699bc4e818f6e691fc68f1578c38ce42)
+    endif()
     FetchContent_Declare(onnxruntime
-        URL "https://github.com/microsoft/onnxruntime/releases/download/v${ORT_VERSION}/${ORT_ARCHIVE}"
+        URL "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/${ORT_VERSION}/microsoft.ml.onnxruntime.${ORT_VERSION}.nupkg"
+        ${_ort_hash}
+        DOWNLOAD_NAME "microsoft.ml.onnxruntime.${ORT_VERSION}.zip"
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    )
+    FetchContent_MakeAvailable(onnxruntime)
+    # Rearrange into the include/ + lib/ layout of the release SDK.
+    set(ORT_ROOT "${CMAKE_BINARY_DIR}/onnxruntime-win-x64")
+    file(COPY "${onnxruntime_SOURCE_DIR}/build/native/include/" DESTINATION "${ORT_ROOT}/include")
+    file(COPY "${onnxruntime_SOURCE_DIR}/runtimes/win-x64/native/" DESTINATION "${ORT_ROOT}/lib")
+    file(COPY "${onnxruntime_SOURCE_DIR}/LICENSE" "${onnxruntime_SOURCE_DIR}/ThirdPartyNotices.txt"
+         DESTINATION "${ORT_ROOT}")
+elseif(ORT_ROOT STREQUAL "")
+    FetchContent_Declare(onnxruntime
+        URL "https://github.com/microsoft/onnxruntime/releases/download/v${ORT_VERSION}/onnxruntime-linux-x64-${ORT_VERSION}.tgz"
         DOWNLOAD_EXTRACT_TIMESTAMP TRUE
     )
     FetchContent_MakeAvailable(onnxruntime)
