@@ -340,7 +340,13 @@ void SmplArticulation::readState(ArticulationState& out) {
         out.body_pos[b] = {gp.p.x, gp.p.y, gp.p.z};
         out.body_rot[b] = {gp.q.x, gp.q.y, gp.q.z, gp.q.w};
         const PxSpatialVelocity& v = s.cache->linkVelocity[s.bodyLowLevel[b]];
-        out.body_lin_vel[b] = {v.linear.x, v.linear.y, v.linear.z};
+        // PhysX cache->linkVelocity.linear is the COM velocity in world space.
+        // Subtract omega x (q * com_offset_local) to report link-origin velocity,
+        // matching IsaacLab's body_link_lin_vel_w and MotionLib finite-diff velocities.
+        PxVec3 com_local(s.bodyComOffsets[b][0], s.bodyComOffsets[b][1], s.bodyComOffsets[b][2]);
+        PxVec3 com_w = gp.q.rotate(com_local);
+        PxVec3 lin_origin = v.linear - v.angular.cross(com_w);
+        out.body_lin_vel[b] = {lin_origin.x, lin_origin.y, lin_origin.z};
         out.body_ang_vel[b] = {v.angular.x, v.angular.y, v.angular.z};
     }
 
@@ -369,13 +375,18 @@ void SmplArticulation::setRootState(const std::array<float, 3>& pos,
                                     const std::array<float, 3>* ang_vel) {
     Impl& s = *p_;
     PxArticulationRootLinkData& root = *s.cache->rootLinkData;
-    root.transform = PxTransform(
-        PxVec3(pos[0], pos[1], pos[2]),
-        PxQuat(quat_xyzw[0], quat_xyzw[1], quat_xyzw[2], quat_xyzw[3]).getNormalized());
-    root.worldLinVel = lin_vel ? PxVec3((*lin_vel)[0], (*lin_vel)[1], (*lin_vel)[2])
-                               : PxVec3(0);
-    root.worldAngVel = ang_vel ? PxVec3((*ang_vel)[0], (*ang_vel)[1], (*ang_vel)[2])
-                               : PxVec3(0);
+    PxQuat q_root = PxQuat(quat_xyzw[0], quat_xyzw[1], quat_xyzw[2], quat_xyzw[3]).getNormalized();
+    root.transform = PxTransform(PxVec3(pos[0], pos[1], pos[2]), q_root);
+    PxVec3 w_lin = lin_vel ? PxVec3((*lin_vel)[0], (*lin_vel)[1], (*lin_vel)[2])
+                           : PxVec3(0);
+    PxVec3 w_ang = ang_vel ? PxVec3((*ang_vel)[0], (*ang_vel)[1], (*ang_vel)[2])
+                           : PxVec3(0);
+    // Input lin_vel is root link-origin velocity; PhysX rootLinkData.worldLinVel
+    // expects root COM velocity: v_com = v_origin + omega x (q_root * com_offset).
+    PxVec3 com_local(s.bodyComOffsets[0][0], s.bodyComOffsets[0][1], s.bodyComOffsets[0][2]);
+    PxVec3 com_w = q_root.rotate(com_local);
+    root.worldLinVel = w_lin + w_ang.cross(com_w);
+    root.worldAngVel = w_ang;
     s.art->applyCache(*s.cache, PxArticulationCacheFlag::eROOT_TRANSFORM |
                                     PxArticulationCacheFlag::eROOT_VELOCITIES);
 }

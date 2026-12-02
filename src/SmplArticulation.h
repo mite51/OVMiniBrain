@@ -21,7 +21,7 @@ struct ArticulationState {
     // All in kinematic order (body_names / dof_names), sim coords, xyzw quats.
     std::vector<std::array<float, 3>> body_pos;       // [B] link actor origin
     std::vector<std::array<float, 4>> body_rot;       // [B] xyzw
-    std::vector<std::array<float, 3>> body_lin_vel;   // [B] COM, world
+    std::vector<std::array<float, 3>> body_lin_vel;   // [B] link actor origin, world
     std::vector<std::array<float, 3>> body_ang_vel;   // [B] world
     std::array<float, 3> root_pos{};
     std::array<float, 4> root_rot{};
