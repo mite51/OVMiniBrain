@@ -1,0 +1,30 @@
+{
+  "verified": true,
+  "input_names": [
+    "body_stamina",
+    "collision_primitives_damage",
+    "collision_primitives_extent_z",
+    "collision_primitives_lin_vel",
+    "collision_primitives_mass",
+    "collision_primitives_pos",
+    "collision_primitives_radius",
+    "collision_primitives_rot",
+    "collision_primitives_shape",
+    "collision_primitives_valid",
+    "current_dof_pos",
+    "current_dof_vel",
+    "current_rigid_body_ang_vel",
+    "current_rigid_body_pos",
+    "current_rigid_body_rot",
+    "current_rigid_body_vel",
+    "ground_heights",
+    "historical_actions",
+    "mimic_future_ang_vel",
+    "mimic_future_dof_pos",
+    "mimic_future_dof_vel",
+    "mimic_future_pos",
+    "mimic_future_rot",
+    "mimic_future_vel"
+  ],
+  "minibrain_feature_dim": 46
+}
