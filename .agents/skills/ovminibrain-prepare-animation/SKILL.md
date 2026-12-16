@@ -140,3 +140,10 @@ If distribution archives under `$OVMINIBRAIN_ROOT/dist/` need to include the new
 python3 "$OVMINIBRAIN_ROOT/tools/package.py"
 python3 "$OVMINIBRAIN_ROOT/tools/package.py" --source
 ```
+
+---
+
+## 5. Step D: Keep Packed Training Libraries (`.pt`) Synchronized
+
+Whenever an existing `.motion` file that is part of a packed training library (such as `/home/jwylie/Dev/ProtomotionsAnimData/amass_smpl_with_melee_combat.pt` or `melee_combat_bundle.pt`) is retargeted or modified on disk and dumped to a `.pmc` cache for OVMiniBrain, **also update the corresponding slice inside the packed `.pt` library** (or re-run `scripts/curriculum/prepare_overnight_captures.py`). Never update a `.pmc` cache in OVMiniBrain while leaving a stale pre-edit version of that `.motion` inside `amass_smpl_with_melee_combat.pt`.
+

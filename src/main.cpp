@@ -72,6 +72,7 @@ struct Args {
     float projectile_density = 300.0f;
     bool randomize_stamina = false;
     std::array<float, 2> stamina_range = {0.2f, 1.0f};
+    bool smooth_realign = false;
 
     // Articulation-only test mode (Raw PD vs Mini-Brain v4 vs Mini-Brain v5).
     bool articulation_test = false;
@@ -142,6 +143,10 @@ Args parse_args(int argc, char** argv) {
             a.minibrain_onnx = arg_value(argc, argv, i);
         } else if (k == "--compare-onnx") {
             a.compare_onnx = arg_value(argc, argv, i);
+        } else if (k == "--smooth-realign") {
+            a.smooth_realign = true;
+        } else if (k == "--no-smooth-realign") {
+            a.smooth_realign = false;
         } else if (k == "-h" || k == "--help") {
             std::cout <<
                 "Usage: ovminibrain --onnx model.onnx --yaml sidecar.yaml "
@@ -984,18 +989,20 @@ int main(int argc, char** argv) try {
             continue;
         }
 
-        // 2) Realign offset update + reference ghosts.
-        for (int c = 0; c < N; ++c) {
-            const float* rp = motion.bodyPos(tick);
-            const float* rv = motion.bodyVel(tick);
-            std::array<float, 3> refRoot = placePos(place[c], rp, false);
-            std::array<float, 3> refRootVel = placeVec(place[c], rv);
-            if (!evaluating) place[c].offset = computeSmoothRealignOffset(
-                place[c].offset,
-                {states[c].root_pos[0], states[c].root_pos[1]},
-                {states[c].root_lin_vel[0], states[c].root_lin_vel[1]},
-                {refRoot[0], refRoot[1]}, {refRootVel[0], refRootVel[1]},
-                realign_params, dt);
+        // 2) Realign offset update + reference ghosts (disabled by default to match training).
+        if (args.smooth_realign && !evaluating) {
+            for (int c = 0; c < N; ++c) {
+                const float* rp = motion.bodyPos(tick);
+                const float* rv = motion.bodyVel(tick);
+                std::array<float, 3> refRoot = placePos(place[c], rp, false);
+                std::array<float, 3> refRootVel = placeVec(place[c], rv);
+                place[c].offset = computeSmoothRealignOffset(
+                    place[c].offset,
+                    {states[c].root_pos[0], states[c].root_pos[1]},
+                    {states[c].root_lin_vel[0], states[c].root_lin_vel[1]},
+                    {refRoot[0], refRoot[1]}, {refRootVel[0], refRootVel[1]},
+                    realign_params, dt);
+            }
         }
 
         // 3) Build per-character mimic future (placed + realigned XY).
