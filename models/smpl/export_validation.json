@@ -12,15 +12,15 @@
     "max_absolute_error": 2.9802322387695312e-08,
     "onnx_sha256": "7af9122dac60a59a634337b4e1dcf6917ca9740ff9ef059d884b8ae861d939a4"
   },
-  "checkpoint": "/home/jwylie/Dev/ProtoMotions/results/overnight_20261217_v5_acro_fix_pushes/score_based.ckpt",
-  "epoch": 8000,
-  "step_count": 1047814144,
+  "checkpoint": "/home/jwylie/Dev/ProtoMotions/results/overnight_20261218_v5_fresh12h_retention/last.ckpt",
+  "epoch": 9000,
+  "step_count": 1179648000,
   "minibrain_weights": "embedded_in_actor_checkpoint",
   "minibrain_feature_dim": 46,
   "main_residual_radians": 1.8,
   "local_residual_radians": 0.75,
-  "checkpoint_sha256": "69d8dd720cdc6b946dc71b558de8334b81c98980bd3f50129fdfca025c465ca1",
-  "onnx_sha256": "d5fc08d8333d8e55211c0930449331253a1d4349f68c2483419e6f4a9388d9a5",
+  "checkpoint_sha256": "82631ecc11ed61d01649cd7e6cf445db7b79216c0e5dd8996ceeb897294bca07",
+  "onnx_sha256": "8e249ee1f395797e3268d6829f6b1b6277da3531210a30a3930f785ff626201e",
   "main_parameters": 8503365,
   "minibrain_parameters": 31001
 }
