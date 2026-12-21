@@ -1,8 +1,8 @@
 {
   "cases": 9,
   "max_absolute_error": {
-    "actions": 3.5762786865234375e-07,
-    "joint_pos_targets": 4.76837158203125e-07,
+    "actions": 2.384185791015625e-07,
+    "joint_pos_targets": 5.960464477539062e-07,
     "stiffness_targets": 0.0,
     "damping_targets": 0.0
   },
@@ -12,15 +12,15 @@
     "max_absolute_error": 2.9802322387695312e-08,
     "onnx_sha256": "7af9122dac60a59a634337b4e1dcf6917ca9740ff9ef059d884b8ae861d939a4"
   },
-  "checkpoint": "/home/jwylie/Dev/ProtoMotions/results/overnight_20261219_v5_pushes/score_based.ckpt",
-  "epoch": 5203,
-  "step_count": 681586688,
+  "checkpoint": "/home/jwylie/Dev/ProtoMotions/results/overnight_20261220_v5_combo9h_retention/last.ckpt",
+  "epoch": 4900,
+  "step_count": 642252800,
   "minibrain_weights": "embedded_in_actor_checkpoint",
   "minibrain_feature_dim": 46,
   "main_residual_radians": 1.8,
   "local_residual_radians": 0.75,
-  "checkpoint_sha256": "1028196a38472bdbaf15566cf1f773e2a603ae8ad155edf6993520d1ed52e5ce",
-  "onnx_sha256": "9a75f59c7a56dc8beb8003d5d699bafe178333071a87a6921a8123bc05dca6c4",
+  "checkpoint_sha256": "3bf5156f524dc59efe9a860c4be1f58ef8019e6e570ddab699892b097b04f474",
+  "onnx_sha256": "4feb30032082579e1832e6b852676434998546fd11505e26144256b4f6b7d85f",
   "main_parameters": 8503365,
   "minibrain_parameters": 31001
 }
