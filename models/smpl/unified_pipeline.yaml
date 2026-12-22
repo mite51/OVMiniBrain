@@ -25,15 +25,15 @@ timing:
     - 0.13333333333333333
     - 0.26666666666666666
     provenance:
-      config_path: /home/jwylie/Dev/ProtoMotions/results/overnight_20261220_v5_combo9h_retention/resolved_configs.pt
-      config_sha256: 5cdffd0a7789a8e945cd3b8d667dd9b0eacf7da2c880dfc88fd9a1675466dc7d
+      config_path: /home/jwylie/Dev/ProtoMotions/results/overnight_20261221_v5_combo_pace6h_unexpected_stage_b/resolved_configs.pt
+      config_sha256: dba6a96eba8397aa28acfc3ab619bffc8a628cbf4cec4da2979df7348290b1e1
       fields:
       - simulator.sim.fps
       - simulator.sim.decimation
   target_simulator: null
   export_config:
-    config_path: /home/jwylie/Dev/ProtoMotions/results/overnight_20261220_v5_combo9h_retention/resolved_configs_inference.pt
-    config_sha256: 07e22c3133a25632b29a835eb7915b6ab113e060ef4b8a2cef0dd2ce8adb5d50
+    config_path: /home/jwylie/Dev/ProtoMotions/results/overnight_20261221_v5_combo_pace6h_unexpected_stage_b/resolved_configs_inference.pt
+    config_sha256: bf4edda77035917d656c97b0980ccf13a1832afc8fcc96c40f2de711bdf54d70
     fields:
     - env.control_components.mimic.future_steps
 body_names: &id001
@@ -663,9 +663,9 @@ robot:
   body_names: *id001
   joint_names: *id002
 metadata:
-  checkpoint: /home/jwylie/Dev/ProtoMotions/results/overnight_20261220_v5_combo9h_retention/last.ckpt
-  epoch: 4900
-  step_count: 642252800
+  checkpoint: /home/jwylie/Dev/ProtoMotions/results/overnight_20261221_v5_combo_pace6h_unexpected_stage_b/last.ckpt
+  epoch: 5631
+  step_count: 737685504
   minibrain_weights: embedded_in_actor_checkpoint
   minibrain_feature_dim: 46
   main_residual_radians: 1.8
