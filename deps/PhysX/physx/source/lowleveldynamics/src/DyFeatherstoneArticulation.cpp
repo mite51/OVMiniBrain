@@ -2493,10 +2493,10 @@ namespace Dy
 
 					if (hasDrive)
 					{
-						const PxVec3 axis = data.mMotionMatrix[jointDatum.jointOffset + tmpDofId].top;
+						//Joint frame, like qB2qA below. mMotionMatrix holds the axes in the child's mass frame instead.
 						PxReal target = data.mJointTargetPositions[jointDatum.jointOffset + tmpDofId];
 
-						driveAxis += axis * target;
+						driveAxis[i] = target;
 						hasAngularDrives = true;
 
 					}
